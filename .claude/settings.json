@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go build *)",
+      "Bash(node --check \"/d/Datos Dibu/Desarrollo/ProyGO/Proy Taller/taller-web/js/nueva-orden.js\")",
+      "Bash(node --check \"/d/Datos Dibu/Desarrollo/ProyGO/Proy Taller/taller-web/js/api.js\")",
+      "Bash(curl -s -o /dev/null -w \"backend: %{http_code}\\\\n\" http://localhost:8080/api/auth/login -X POST -H \"Content-Type: application/json\" -d '{\"login\":\"x\",\"password\":\"x\"}')",
+      "Bash(curl -s -o /dev/null -w \"frontend: %{http_code}\\\\n\" http://localhost:5500/index.html)",
+      "Bash(go run *)",
+      "Bash(powershell -NoProfile -Command \"Get-NetTCPConnection -LocalPort 6060 -ErrorAction SilentlyContinue | Select-Object LocalPort,State,OwningProcess\")",
+      "Bash(powershell -NoProfile -Command \"Get-Process -Id \\(Get-NetTCPConnection -LocalPort 6060 -ErrorAction SilentlyContinue\\).OwningProcess -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,Path\")",
+      "Bash(powershell -NoProfile -Command 'Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '\\\\''*main.go*'\\\\'' -or $_.Name -eq '\\\\''main.exe'\\\\'' -or $_.Name -eq '\\\\''go.exe'\\\\'' } | Select-Object ProcessId,Name,CommandLine')",
+      "Bash(curl -s -o /dev/null -w \"frontend 5500: %{http_code}\\\\n\" http://localhost:5500/index.html)",
+      "Bash(curl -s -o /dev/null -w \"backend 6060: %{http_code}\\\\n\" http://localhost:6060/api/auth/login -X POST -H \"Content-Type: application/json\" -d '{}')",
+      "Bash(\"/c/wamp/bin/mariadb/mariadb10.6.5/bin/mysql.exe\" -h 127.0.0.1 -P 3306 -u root --default-character-set=utf8mb4 taller_test -e \"SELECT descripcion FROM subestados WHERE descripcion LIKE '%eparaci%' LIMIT 3;\")",
+      "Bash(powershell -NoProfile -Command 'Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '\\\\''*go run main.go*'\\\\'' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }')",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d[0]['subestado_descripcion']\\); print\\(len\\(d\\)\\)\")",
+      "Bash(powershell -NoProfile -Command \"Get-NetTCPConnection -LocalPort 6060 -ErrorAction SilentlyContinue | Select-Object OwningProcess -Unique\")",
+      "Bash(python -c ' *)",
+      "Bash(node --check \"/d/Datos Dibu/Desarrollo/ProyGO/Proy Taller/taller-web/js/listado.js\")",
+      "Bash(powershell -NoProfile -Command 'Get-CimInstance Win32_Process | Where-Object { $_.Name -eq '\\\\''main.exe'\\\\'' -or \\($_.Name -eq '\\\\''go.exe'\\\\'' -and $_.CommandLine -like '\\\\''*main.go*'\\\\''\\) } | ForEach-Object { Write-Output \\(\"killing \" + $_.ProcessId\\); Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }')",
+      "Bash(powershell -NoProfile -Command \"Get-NetTCPConnection -LocalPort 6060 -ErrorAction SilentlyContinue\")",
+      "Bash(powershell -NoProfile -Command \"\\(Get-NetTCPConnection -LocalPort 6060 -State Listen\\).OwningProcess\")",
+      "Bash(powershell -NoProfile -Command \"Get-CimInstance Win32_Process -Filter 'ProcessId=34372' | Select-Object ProcessId,Name,CommandLine\")",
+      "Bash(powershell -NoProfile -Command \"Stop-Process -Id 34372 -Force\")",
+      "Bash(curl -s -o /dev/null -w \"6060: %{http_code}\\\\n\" http://localhost:6060/api/auth/login -X POST -H \"Content-Type: application/json\" -d '{}')",
+      "Bash(powershell -NoProfile -Command \"Get-CimInstance Win32_Process -Filter 'ProcessId=' -ErrorAction SilentlyContinue\")",
+      "Bash(gofmt -w internal/handlers/ordenes.go)",
+      "Bash(powershell -NoProfile -Command \"\\(Get-NetTCPConnection -LocalPort 6060 -State Listen -ErrorAction SilentlyContinue\\).OwningProcess\")"
+    ]
+  }
+}
